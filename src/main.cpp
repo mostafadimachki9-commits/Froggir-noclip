@@ -37,7 +37,6 @@ void recordNoclipDeath(float pct) {
     if (!g_tracker.inDeathRange || g_tracker.deaths.empty()) {
         float startPct = pct;
         if (!g_tracker.deaths.empty()) {
-            // Chain next death's start ("b", "c", "d"...) from previous death's end
             startPct = std::min(g_tracker.deaths.back().endPct, pct);
         }
         g_tracker.deaths.push_back(NoclipDeathRange{ startPct, std::max(startPct, pct) });
@@ -54,7 +53,7 @@ void resetTracker() {
     g_tracker.safeTicks = 0;
 }
 
-class NoclipDeathsPopup : public Popup<> {
+class NoclipDeathsPopup : public Popup {
 protected:
     bool setup() override {
         this->setTitle("Noclip Deaths");
@@ -180,7 +179,9 @@ class $modify(NoclipPlayLayer, PlayLayer) {
 
 class $modify(NoclipDeathEndLevelLayer, EndLevelLayer) {
     void onOpenNoclipDeaths(CCObject*) {
-        NoclipDeathsPopup::create()->show();
+        if (auto popup = NoclipDeathsPopup::create()) {
+            popup->show();
+        }
     }
 
     void customSetup() {
