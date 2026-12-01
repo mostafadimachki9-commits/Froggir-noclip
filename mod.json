@@ -1,13 +1,11 @@
 {
     "geode": "v6.1.0",
     "gd": {
-        "win": "2.2091",
-        "android": "2.2091",
         "ios": "2.2091"
     },
     "id": "froggiexd.noclip-death-list",
     "name": "Noclip Death List",
     "version": "v1.0.0",
     "developer": "froggiexd",
-    "description": "Shows noclip death ranges from start to end on the level completion screen."
+    "description": "Shows noclip death ranges from start to end on the level completion screen for iOS."
 }
